@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paul Bridges - AI Business Coach</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            color: #FFF;
+            background-color: #1A1A1A;
+            line-height: 1.6;
+        }
+        .hero {
+            background: linear-gradient(to right, #000, #333);
+            padding: 100px 20px;
+            text-align: center;
+        }
+        .hero h1 {
+            font-size: 3em;
+            font-weight: bold;
+        }
+        .hero p {
+            font-size: 1.2em;
+            color: #FF8C00;
+        }
+        .section {
+            padding: 60px 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .section h2 {
+            font-size: 2em;
+            font-weight: bold;
+            color: #FF8C00;
+            margin-bottom: 20px;
+        }
+        .cards {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .card {
+            background: #333;
+            padding: 20px;
+            border-radius: 8px;
+            flex: 1 1 calc(33% - 40px);
+            box-sizing: border-box;
+            margin: 10px;
+            text-align: center;
+        }
+        .card h3 {
+            margin-bottom: 10px;
+            color: #FF8C00;
+        }
+        .testimonials {
+            background: #222;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        .testimonials p {
+            font-style: italic;
+        }
+        .newsletter {
+            text-align: center;
+        }
+        .newsletter input[type="email"] {
+            padding: 10px;
+            width: 70%;
+            max-width: 300px;
+            margin: 10px 0;
+            border: none;
+            border-radius: 4px;
+        }
+        .newsletter button {
+            padding: 10px 20px;
+            background-color: #FF8C00;
+            color: #FFF;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<div class="hero" data-hero>
+    <h1>Paul Bridges</h1>
+    <p>Leverage AI for Business Success</p>
+</div>
+
+<div class="section" data-reveal>
+    <h2>About Me</h2>
+    <p>
+        I'm an experienced business coach with a passion for artificial intelligence. I provide personalized coaching to help you understand and implement AI strategies to stay ahead in today's rapidly evolving market.
+    </p>
+</div>
+
+<div class="section" data-reveal>
+    <h2>Services</h2>
+    <div class="cards">
+        <div class="card" data-pin>
+            <h3>AI Strategy Consulting</h3>
+            <p>Customized AI strategies to drive growth and innovation.</p>
+        </div>
+        <div class="card">
+            <h3>AI Implementation Training</h3>
+            <p>Hands-on training to integrate AI tools effectively.</p>
+        </div>
+        <div class="card">
+            <h3>AI Workflow Optimization</h3>
+            <p>Streamline your operations with AI-powered solutions.</p>
+        </div>
+    </div>
+</div>
+
+<div class="section" data-reveal>
+    <h2>Testimonials</h2>
+    <div class="testimonials">
+        <p>"Paul's expertise transformed our approach. His insights and guidance were invaluable." - Mana S.</p>
+        <p>"Thanks to Paul, we streamlined our processes and saw impressive results." - Victor R.</p>
+    </div>
+</div>
+
+<div class="section newsletter" data-reveal>
+    <h2>Stay Updated</h2>
+    <p>Sign up for my newsletter to receive the latest AI business insights.</p>
+    <form>
+        <input type="email" placeholder="Enter your email...">
+        <button type="submit">Subscribe</button>
+    </form>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+// hero-entrance: staggered fade-up of [data-hero] children on load
+(() => {
+  gsap.matchMedia().add({ reduce: "(prefers-reduced-motion: reduce)" }, (ctx) => {
+    const reduce = ctx.conditions.reduce;
+    const targets = gsap.utils.toArray("[data-hero] > *");
+    if (!targets.length) return;
+    gsap.from(targets, {
+      autoAlpha: 0,
+      y: reduce ? 0 : 30,
+      duration: reduce ? 0 : 0.8,
+      ease: "power3.out",
+      stagger: reduce ? 0 : 0.12,
+    });
+  });
+})();
+</script>
+</body>
+</html>
